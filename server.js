@@ -416,6 +416,7 @@ hcap.on('config', (buf) => {
   }
 });
 hcap.on('encoder', (e) => log(`H.264: dùng bộ mã hoá ${e.label}`));
+hcap.on('source', (s) => log(`H.264: quay màn hình bằng ${s}`));
 hcap.on('warn', (s) => log(`ffmpeg H.264: ${s}`));
 hcap.on('error', (err) => log(`LỖI ffmpeg H.264: ${err.message}`));
 // H.264 hỏng hẳn -> chuyển mọi người xem sang JPEG, không để màn hình đen

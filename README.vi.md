@@ -106,6 +106,8 @@ Thanh công cụ **tự xếp theo hướng màn hình**: màn dọc nằm ngang
 Màn hình được gửi dạng **video H.264** thay vì chuỗi ảnh JPEG: chỉ gửi phần thay đổi giữa các khung nên nhẹ hơn khoảng **10 lần** và chạy **30 fps**. Đo trên máy thật (1280px, cùng một màn hình đang phát video): H.264 30 fps ≈ **0,7 Mbps**, JPEG 15 fps ≈ **7,6 Mbps**.
 
 - Máy tính mã hoá bằng GPU nếu có: AMD AMF → NVIDIA NVENC → Intel Quick Sync, không có thì libx264 (CPU). Server tự thử lúc bắt đầu stream và in ra log `H.264: dùng bộ mã hoá …`. Ép một bộ cụ thể bằng biến môi trường `H264_ENCODER` (vd. `libx264`).
+- Quay màn hình bằng **`ddagrab`** (DXGI Desktop Duplication) nếu máy chạy được, vượt mức trần khoảng 30 fps của `gdigrab`: đặt tới **60 fps** ở Cài đặt → FPS. Không chạy được thì tự về `gdigrab`; muốn ép dùng cách cũ thì đặt `H264_CAPTURE=gdigrab`.
+- **Laptop 2 card đồ hoạ**: `ddagrab` chỉ chạy khi ffmpeg dùng card đang nối màn hình. Vào Cài đặt Windows → Màn hình → Đồ hoạ, thêm `ffmpeg.exe`, chọn *Tiết kiệm điện* rồi khởi động lại WebGate. Log sẽ hiện `H.264: quay màn hình bằng ddagrab`.
 - Điện thoại giải mã bằng **WebCodecs** (phần cứng). Cần **HTTPS** (qua Cloudflare là có) hoặc `localhost`, và trình duyệt mới (Chrome/Edge Android, Safari iOS 16.4+). Mở bằng `http://192.168.x.x` trong LAN thì trình duyệt không cho dùng WebCodecs → tự dùng JPEG.
 - **Tự dự phòng**: trình duyệt không giải mã được, giải mã lỗi liên tục, hoặc máy tính không có bộ mã hoá nào → tự chuyển sang JPEG, không bị màn hình đen. Muốn dùng JPEG hẳn thì chọn trong Cài đặt → *Truyền hình*.
 - FPS, độ rộng, mức nén được lưu **riêng** cho H.264 và JPEG (`.config.json`, mục `h264`).
