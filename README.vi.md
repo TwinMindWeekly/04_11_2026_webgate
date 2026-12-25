@@ -146,6 +146,7 @@ Mở WebGate trên laptop/PC có chuột + bàn phím thật thì **bàn phím t
 - **Giữ phím** sẽ tự lặp, vì sự kiện lặp của `keydown` cũng được gửi.
 - Tự **nhả hết phím** khi tab mất focus hoặc mất kết nối → không bị kẹt phím.
 - Gõ trong ô của chính WebGate (mật khẩu, ô văn bản, ô chọn FPS) thì **không** gửi sang — luôn sửa được giao diện.
+- Máy đang ngồi có bật bộ gõ (UniKey, EVKey…) vẫn gõ được: chữ có dấu được gửi sang dạng văn bản.
 - Bật/tắt ở panel Cài đặt. Khi bật, HUD hiện `phím thật`. Trình duyệt nhớ lựa chọn.
 
 **Keyboard Lock (toàn màn hình Chromium)** — khi bạn vào toàn màn hình bằng nút Toàn màn hình, WebGate dùng [Keyboard Lock API](https://developer.chrome.com/docs/capabilities/web-apis/keyboard-lock) để bắt cả những phím trình duyệt thường giữ riêng. Khi khoá phím thành công, HUD hiện `phím thật · đã khoá phím` và các phím sau đi sang máy đích thay vì tác động lên trình duyệt:
@@ -157,6 +158,7 @@ Mở WebGate trên laptop/PC có chuột + bàn phím thật thì **bàn phím t
 | `Ctrl`+`W` / `T` / `N` | đóng tab, tab mới, cửa sổ mới | gửi sang máy đích |
 | `Ctrl`+`Shift`+`I` / `J` / `C` | devtools | gửi sang máy đích |
 | `Ctrl`+`Tab` | chuyển tab trình duyệt | gửi sang máy đích |
+| `Win`, `Win`+phím | tác động **cả hai máy** | chỉ gửi sang máy đích, nếu trình duyệt giữ được phím |
 
 Điều kiện: **Chromium** (Chrome / Edge / Opera) ≥ 68, **secure context** (HTTPS hoặc `localhost`), **toàn màn hình do JS gọi** (nút Toàn màn hình). Chrome 130+ hỏi quyền một lần; từ chối thì quay về chế độ thường. Firefox / Safari chưa hỗ trợ API này.
 
@@ -166,7 +168,6 @@ Mở WebGate trên laptop/PC có chuột + bàn phím thật thì **bàn phím t
 |---|---|
 | `Alt`+`Tab` | trình quản lý cửa sổ của HĐH |
 | `Ctrl`+`Alt`+`Del` | chuỗi bảo mật Windows (kernel) |
-| Phím `Win` | menu Start của HĐH |
 
 Dùng panel bàn phím ảo (Bàn phím) nếu cần gửi các phím này sang máy đích.
 

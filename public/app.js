@@ -575,6 +575,10 @@
 
   cv.addEventListener('pointerdown', (e) => {
     e.preventDefault();
+    // preventDefault giữ nguyên focus: ô vừa chỉnh trong Cài đặt sẽ nuốt hết phím
+    // -> bỏ focus, trừ ô của bàn phím điện thoại (#ime) để bàn phím không bị đóng
+    const el = document.activeElement;
+    if (el !== ime && isTyping(el)) el.blur();
     holdUi();
     try { cv.setPointerCapture(e.pointerId); } catch { /* ignore */ }
     let who;
@@ -1480,6 +1484,8 @@
   // phím cần cờ "extended" (nếu thiếu sẽ bị hiểu thành phím numpad)
   const VK_EXT = new Set([45, 46, 35, 36, 33, 34, 37, 38, 39, 40, 44, 93, 144, 111]);
 
+  const KNOWN_VK = new Set(Object.values(VK_CODE));
+
   const PHYS_KEY = 'webgate.physkbd';
   const heldVk = new Map(); // vk -> ext, để nhả hết khi mất focus
   let physOn = false;
@@ -1504,7 +1510,8 @@
   }
 
   function vkFor(e) {
-    const vk = VK_CODE[e.code];
+    // phím do phần mềm bơm (vd Backspace của UniKey) có thể thiếu scan code -> `code` rỗng
+    const vk = VK_CODE[e.code] || (!e.code && KNOWN_VK.has(e.keyCode) ? e.keyCode : 0);
     if (!vk) return null;
     return { vk, ext: VK_EXT.has(vk) || e.code === 'NumpadEnter' };
   }
@@ -1534,6 +1541,21 @@
     e.preventDefault();
     if (!heldVk.delete(k.vk)) return;
     send({ t: 'ku', vk: k.vk, ext: k.ext });
+  }
+
+  /**
+   * Bộ gõ trên máy đang xem (UniKey, EVKey…) sửa chữ bằng Backspace + ký tự
+   * Unicode. Ký tự đó không ứng với phím vật lý nào nên onKeyDown bỏ qua và
+   * trình duyệt sinh tiếp keypress -> gửi thẳng ký tự. Phím thường đã bị
+   * preventDefault ở keydown nên không tới đây (không gõ đôi).
+   */
+  function onKeyPress(e) {
+    if (!physOn || appEl.hidden || !opened) return;
+    if (isTyping(e.target)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (cps(e.key).length !== 1) return; // bỏ 'Enter', 'Unidentified'…
+    e.preventDefault();
+    send({ t: 'ed', del: 0, ins: e.key });
   }
 
   const physBox = $('#cfgPhys');
@@ -1593,6 +1615,7 @@
   }
 
   document.addEventListener('keydown', onKeyDown, true);
+  document.addEventListener('keypress', onKeyPress, true);
   document.addEventListener('keyup', onKeyUp, true);
   window.addEventListener('blur', releaseKeys);
   document.addEventListener('visibilitychange', () => { if (document.hidden) releaseKeys(); });

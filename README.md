@@ -184,6 +184,7 @@ On a machine with a real mouse and keyboard (laptop / PC), WebGate enables **phy
 - **Holding** a key repeats it, because `keydown` repeats are forwarded too.
 - Keys are released automatically when the tab loses focus or the connection drops, so nothing gets stuck.
 - Typing inside WebGate's own fields (password, text box, FPS select) is **not** forwarded — you can always edit the UI.
+- Vietnamese input methods (UniKey, EVKey…) running on the viewing machine work too: the accented characters they produce are forwarded as text.
 - Toggle it in the Settings panel. The HUD shows `phím thật` while it is on. The setting is remembered per browser.
 
 **Keyboard Lock (Chromium fullscreen)** — when you enter fullscreen via the Fullscreen button, WebGate uses the [Keyboard Lock API](https://developer.chrome.com/docs/capabilities/web-apis/keyboard-lock) to capture even the keys normally reserved by the browser. With Keyboard Lock active the HUD shows `phím thật · đã khoá phím` and these keys go to the remote machine instead of the browser:
@@ -195,6 +196,7 @@ On a machine with a real mouse and keyboard (laptop / PC), WebGate enables **phy
 | `Ctrl`+`W` / `T` / `N` | close tab, new tab, new window | forwarded |
 | `Ctrl`+`Shift`+`I` / `J` / `C` | devtools | forwarded |
 | `Ctrl`+`Tab` | switch browser tab | forwarded |
+| `Win`, `Win`+key | acts on **both** machines | forwarded only, if the browser captures it |
 
 Requirements: **Chromium** (Chrome / Edge / Opera) ≥ 68, **secure context** (HTTPS or `localhost`), **JS-triggered fullscreen** (the Fullscreen button). Chrome 130+ shows a one-time permission prompt; denying it falls back to normal mode. Firefox / Safari do not support this API yet.
 
@@ -204,7 +206,6 @@ Requirements: **Chromium** (Chrome / Edge / Opera) ≥ 68, **secure context** (H
 | --- | --- |
 | `Alt`+`Tab` | OS window manager |
 | `Ctrl`+`Alt`+`Del` | Windows secure attention sequence (kernel) |
-| `Win` key | OS Start menu |
 
 Use the on-screen keyboard panel (Keyboard) for these if you need them on the remote machine.
 
