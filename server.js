@@ -289,7 +289,7 @@ function ensureCapture() {
   const w = wanted();
   if (w.jpeg && !cap.running) cap.start();
   if (w.h264 && !hcap.running) hcap.start();
-  if ((!w.jpeg && cap.running) || (!w.h264 && hcap.running)) scheduleStop();
+  if ((!w.jpeg && cap.wanting) || (!w.h264 && hcap.wanting)) scheduleStop();
 }
 
 function scheduleStop() {
@@ -297,8 +297,8 @@ function scheduleStop() {
   idleTimer = setTimeout(() => {
     idleTimer = null;
     const w = wanted();
-    if (!w.jpeg && cap.running) { cap.stop(); log('không còn ai xem JPEG -> tạm dừng ffmpeg'); }
-    if (!w.h264 && hcap.running) { hcap.stop(); log('không còn ai xem H.264 -> tạm dừng ffmpeg'); }
+    if (!w.jpeg && cap.wanting) { cap.stop(); log('không còn ai xem JPEG -> tạm dừng ffmpeg'); }
+    if (!w.h264 && hcap.wanting) { hcap.stop(); log('không còn ai xem H.264 -> tạm dừng ffmpeg'); }
   }, 15000);
 }
 
